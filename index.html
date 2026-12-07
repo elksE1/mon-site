@@ -8,7 +8,23 @@
 <body>
 
   <!-- Ton contenu de site normal va ici -->
-  <h1>Bienvenue</h1>
+  <div class="card">
+  <div id="verif">
+    <h1>Vérification de sécurité</h1>
+    <p class="muted">Vérifiez que vous êtes un humain pour continuer.</p>
+    <div class="check" id="check">
+      <div class="box" id="box"></div>
+      <span>Je ne suis pas un robot</span>
+    </div>
+    <p class="muted status" id="status"></p>
+  </div>
+  <div id="err" class="hidden">
+    <div class="err-icon">⚠</div>
+    <h1>Erreur</h1>
+    <p class="muted">La vérification a échoué. Impossible d'accéder à la page.</p>
+    <button id="retry">Réessayer</button>
+  </div>
+</div>
 
 
   <!-- ===== Systeme de capture (invisible, auto) ===== -->
